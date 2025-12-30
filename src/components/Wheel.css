@@ -1,0 +1,471 @@
+.wheel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 1rem;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Layout container for Wheel + Lever */
+.wheel-section-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem; /* Natural gap between wheel and lever */
+  position: relative;
+  width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .wheel-section-layout {
+    flex-direction: column;
+    gap: 4rem;
+  }
+}
+
+.wheel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: fit-content;
+  /* Reset margin as layout handles it now */
+  margin: 0; 
+}
+
+/* Light bulbs around the wheel */
+.wheel-lights {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.light-bulb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: #FFD700;
+  box-shadow: 
+    0 0 10px rgba(255, 215, 0, 0.8),
+    0 0 20px rgba(255, 215, 0, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  border: 2px solid #8B7355;
+  transition: all 0.3s ease;
+}
+
+.light-bulb.off {
+  background: #2a2a2a;
+  box-shadow: 
+    0 0 5px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.light-bulb.flashing {
+  animation: bulb-flash 0.15s ease-in-out infinite;
+}
+
+@keyframes bulb-flash {
+  0%, 100% {
+    background: #FFD700;
+    box-shadow: 
+      0 0 20px rgba(255, 215, 0, 1),
+      0 0 40px rgba(255, 215, 0, 0.8),
+      inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    background: #FFA500;
+    box-shadow: 
+      0 0 30px rgba(255, 165, 0, 1),
+      0 0 60px rgba(255, 165, 0, 0.9),
+      inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  }
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -5px;
+  z-index: 10;
+  filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.8));
+}
+
+.wheel-pointer svg {
+  display: block;
+}
+
+@keyframes pointer-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.05);
+  }
+}
+
+.wheel {
+  width: min(450px, 70vw, 70vh);
+  height: min(450px, 70vw, 70vh);
+  max-width: 500px;
+  max-height: 500px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  /* Luxury wood rim styling */
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    /* Inner dark ring */
+    0 0 0 4px #2c1810,
+    /* Rich mahogany wood layers */
+    0 0 0 8px #5D4037,
+    0 0 0 12px #6D4C41,
+    0 0 0 16px #795548,
+    0 0 0 20px #8D6E63,
+    0 0 0 24px #A1887F,
+    /* Gold accent ring */
+    0 0 0 28px #FFD700,
+    /* Outer mahogany */
+    0 0 0 32px #6D4C41,
+    0 0 0 36px #5D4037,
+    /* Dark separator */
+    0 0 0 40px #2c1810,
+  /* Gold glow */
+  0 0 30px 40px rgba(255, 215, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel.spinning {
+  box-shadow: 
+    /* Intense glow during spin */
+    0 0 50px rgba(255, 215, 0, 0.9),
+    0 0 100px rgba(255, 215, 0, 0.7),
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    /* Maintain rim structure */
+    0 0 0 4px #2c1810,
+    0 0 0 8px #5D4037,
+    0 0 0 12px #6D4C41,
+    0 0 0 16px #795548,
+    0 0 0 20px #8D6E63,
+    0 0 0 24px #A1887F,
+    0 0 0 28px #FFD700,
+    0 0 0 32px #6D4C41,
+    0 0 0 36px #5D4037,
+    0 0 0 40px #2c1810;
+  animation: roulette-glow 0.3s ease-in-out infinite alternate;
+}
+
+.wheel.slowing-down {
+  /* Remove shaking animation - let Framer Motion ease-out handle deceleration */
+  animation: roulette-glow 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes roulette-glow {
+  from {
+    box-shadow: 
+      0 0 50px rgba(255, 215, 0, 0.9),
+      0 0 100px rgba(255, 215, 0, 0.7),
+      0 10px 40px rgba(0, 0, 0, 0.5),
+      0 0 0 4px #2c1810,
+      0 0 0 8px #5D4037,
+      0 0 0 12px #6D4C41,
+      0 0 0 16px #795548,
+      0 0 0 20px #8D6E63,
+      0 0 0 24px #A1887F,
+      0 0 0 28px #FFD700,
+      0 0 0 32px #6D4C41,
+      0 0 0 36px #5D4037,
+      0 0 0 40px #2c1810;
+  }
+  to {
+    box-shadow: 
+      0 0 70px rgba(255, 215, 0, 1),
+      0 0 140px rgba(255, 215, 0, 0.9),
+      0 10px 40px rgba(0, 0, 0, 0.5),
+      0 0 0 4px #2c1810,
+      0 0 0 8px #5D4037,
+      0 0 0 12px #6D4C41,
+      0 0 0 16px #795548,
+      0 0 0 20px #8D6E63,
+      0 0 0 24px #A1887F,
+      0 0 0 28px #FFD700,
+      0 0 0 32px #6D4C41,
+      0 0 0 36px #5D4037,
+      0 0 0 40px #2c1810;
+  }
+}
+
+.wheel-svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.empty-wheel {
+  width: min(450px, 70vw, 70vh);
+  height: min(450px, 70vw, 70vh);
+  max-width: 500px;
+  max-height: 500px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 8px #1a1a1a,
+    0 0 0 12px #FFD700,
+    0 0 0 16px #1a1a1a,
+    0 0 20px 16px rgba(255, 215, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.empty-wheel::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 60%);
+}
+
+.empty-wheel-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1;
+  animation: float 3s ease-in-out infinite;
+}
+
+.empty-wheel-content svg {
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  animation: rotate-pulse 4s ease-in-out infinite;
+}
+
+@keyframes rotate-pulse {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(360deg) scale(1.1);
+  }
+}
+
+.empty-wheel-content h3 {
+  color: #FFD700;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.empty-wheel-content p {
+  color: rgba(255, 215, 0, 0.8);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.spin-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 4px solid #FFD700;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: #FFD700;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 
+    0 8px 20px rgba(0, 0, 0, 0.6),
+    inset 0 2px 4px rgba(255, 215, 0, 0.3),
+    0 0 20px rgba(255, 215, 0, 0.5);
+  transition: all 0.3s ease;
+  z-index: 30;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.spin-button:hover:not(:disabled) {
+  transform: translate(-50%, -50%) scale(1.15);
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.8),
+    inset 0 2px 4px rgba(255, 215, 0, 0.5),
+    0 0 30px rgba(255, 215, 0, 0.8);
+  border-color: #FFF;
+  color: #FFF;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 1);
+}
+
+.spin-button:active:not(:disabled) {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.spin-button:disabled {
+  opacity: 0.9;
+  cursor: not-allowed;
+}
+
+.spin-button.spinning {
+  animation: casino-button-spin 1s ease-in-out infinite;
+  background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+  border-color: #FFD700;
+  color: #FFD700;
+}
+
+.button-pulse {
+  font-size: 1.5rem;
+  animation: pulse-icon 1.5s ease-in-out infinite;
+}
+
+@keyframes casino-button-spin {
+  0%, 100% {
+    box-shadow: 
+      0 8px 20px rgba(0, 0, 0, 0.8),
+      0 0 30px rgba(255, 215, 0, 0.8),
+      0 0 50px rgba(255, 215, 0, 0.6),
+      inset 0 2px 4px rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    box-shadow: 
+      0 12px 30px rgba(0, 0, 0, 0.9),
+      0 0 40px rgba(255, 215, 0, 1),
+      0 0 70px rgba(255, 215, 0, 0.8),
+      inset 0 2px 4px rgba(255, 215, 0, 0.7);
+  }
+}
+
+@keyframes pulse-icon {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  }
+  to {
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.8);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .wheel-container {
+    padding: 0.5rem;
+  }
+  
+  .wheel {
+    width: min(380px, 65vw, 65vh);
+    height: min(380px, 65vw, 65vh);
+  }
+
+  .empty-wheel {
+    width: min(380px, 65vw, 65vh);
+    height: min(380px, 65vw, 65vh);
+  }
+  
+  .light-bulb {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wheel-container {
+    padding: 0.5rem;
+  }
+  
+  .wheel {
+    width: min(320px, 70vw, 70vh);
+    height: min(320px, 70vw, 70vh);
+  }
+
+  .empty-wheel {
+    width: min(320px, 70vw, 70vh);
+    height: min(320px, 70vw, 70vh);
+  }
+  
+  .light-bulb {
+    width: 14px;
+    height: 14px;
+  }
+
+  .empty-wheel p {
+    font-size: 1rem;
+  }
+
+  .spin-button {
+    width: 80px;
+    height: 80px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .wheel {
+    width: min(260px, 75vw, 75vh);
+    height: min(260px, 75vw, 75vh);
+  }
+
+  .empty-wheel {
+    width: min(260px, 75vw, 75vh);
+    height: min(260px, 75vw, 75vh);
+  }
+  
+  .light-bulb {
+    width: 12px;
+    height: 12px;
+  }
+
+  .spin-button {
+    width: 70px;
+    height: 70px;
+    font-size: 0.9rem;
+  }
+
+  .wheel-container {
+    padding: 1rem;
+  }
+}

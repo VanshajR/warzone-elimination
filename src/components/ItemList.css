@@ -1,0 +1,532 @@
+.item-list {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.item-list-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #FFD700;
+  margin: 0;
+  flex: 1;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.clear-all-button {
+  padding: 0.5rem;
+  background: rgba(139, 0, 0, 0.2);
+  color: #FF4444;
+  border: 2px solid #8B0000;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
+}
+
+.clear-all-button:hover {
+  background: linear-gradient(135deg, #8B0000 0%, #C41E3A 100%);
+  color: #FFD700;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(196, 30, 58, 0.5);
+}
+
+.add-item-form {
+  display: flex;
+  gap: 0.5rem;
+  position: relative;
+  padding: 1rem;
+  padding-top: 1.5rem;
+  background: 
+    linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(45, 45, 45, 0.9) 100%);
+  border: 3px solid #FFD700;
+  border-radius: 16px;
+  box-shadow: 
+    0 0 20px rgba(255, 215, 0, 0.4),
+    inset 0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 -2px 20px rgba(255, 215, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.add-item-form::before {
+  content: '🎰';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+  border: 2px solid #1a1a1a;
+}
+
+.item-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 3px solid #FFD700;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      rgba(26, 26, 26, 0.9),
+      rgba(26, 26, 26, 0.9) 2px,
+      rgba(45, 45, 45, 0.9) 2px,
+      rgba(45, 45, 45, 0.9) 4px
+    );
+  color: #FFD700;
+  box-shadow: 
+    inset 0 4px 8px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+  box-sizing: border-box;
+}
+
+.item-input::placeholder {
+  color: rgba(255, 215, 0, 0.4);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.item-input:focus {
+  border-color: #FFA500;
+  box-shadow: 
+    0 0 0 3px rgba(255, 215, 0, 0.3), 
+    inset 0 4px 8px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(255, 215, 0, 0.1);
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      rgba(45, 45, 45, 0.95),
+      rgba(45, 45, 45, 0.95) 2px,
+      rgba(26, 26, 26, 0.95) 2px,
+      rgba(26, 26, 26, 0.95) 4px
+    );
+  animation: slot-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes slot-glow {
+  from {
+    box-shadow: 
+      0 0 0 3px rgba(255, 215, 0, 0.3), 
+      inset 0 4px 8px rgba(0, 0, 0, 0.5),
+      inset 0 0 20px rgba(255, 215, 0, 0.1);
+  }
+  to {
+    box-shadow: 
+      0 0 0 3px rgba(255, 215, 0, 0.5), 
+      inset 0 4px 8px rgba(0, 0, 0, 0.5),
+      inset 0 0 30px rgba(255, 215, 0, 0.2);
+  }
+}
+
+.add-button {
+  padding: 0.75rem 1rem;
+  min-width: fit-content;
+  flex-shrink: 0;
+  background: 
+    linear-gradient(135deg, #8B0000 0%, #C41E3A 100%),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.1) 2px,
+      rgba(0, 0, 0, 0.1) 4px
+    );
+  background-blend-mode: normal;
+  color: #FFD700;
+  border: 3px solid #FFD700;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 0 15px rgba(255, 215, 0, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.add-button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 215, 0, 0.3) 50%,
+    transparent 70%
+  );
+  animation: slot-shine 3s infinite;
+}
+
+@keyframes slot-shine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.add-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 0 25px rgba(255, 215, 0, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  background: 
+    linear-gradient(135deg, #C41E3A 0%, #8B0000 100%),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.1) 2px,
+      rgba(0, 0, 0, 0.1) 4px
+    );
+  border-color: #FFA500;
+}
+
+.add-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.items-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.items-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.empty-state-wrapper {
+  position: absolute;
+  top: 0;
+  /* Extend beyond sidebar edges - compensate for any padding/clipping */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Prevent scrolling */
+  pointer-events: none; /* Prevent interaction */
+}
+
+.empty-message {
+  text-align: center;
+  color: rgba(255, 215, 0, 0.6);
+  padding: 1rem 1.5rem 0.5rem 1.5rem; /* Add back horizontal padding for text */
+  font-style: italic;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  flex-shrink: 0;
+}
+
+/* Casino dealer suit - fills remaining space */
+.dealer-suit {
+  flex: 1;
+  position: relative;
+  margin: 0; /* Remove all margins so it fills the entire space */
+  min-height: 0; /* Allow flex to shrink properly */
+  display: none; /* Hidden for now */
+  background: 
+    /* Tie knot - small and centered */
+    radial-gradient(ellipse 24px 16px at 50% 0%, #5a0000 0%, #3a0000 100%),
+    
+    /* Tie body - dark red/burgundy */
+    linear-gradient(180deg, 
+      transparent 0%,
+      transparent 12px,
+      #8B0000 12px,
+      #A52A2A 30%,
+      #8B0000 50%,
+      #6a0000 100%
+    ),
+    
+    /* Tie diagonal texture */
+    repeating-linear-gradient(135deg,
+      transparent,
+      transparent 4px,
+      rgba(139, 0, 0, 0.4) 4px,
+      rgba(139, 0, 0, 0.4) 8px
+    ),
+    
+    /* White shirt - left collar */
+    linear-gradient(145deg, 
+      #FFFFFF 0%,
+      #F8F8F8 20%,
+      #E8E8E8 35%,
+      transparent 35%
+    ),
+    
+    /* White shirt - right collar */
+    linear-gradient(215deg, 
+      #FFFFFF 0%,
+      #F8F8F8 20%,
+      #E8E8E8 35%,
+      transparent 35%
+    ),
+    
+    /* Black jacket - left lapel with angle */
+    linear-gradient(135deg,
+      #1a1a1a 0%,
+      #0f0f0f 40%,
+      #050505 60%,
+      transparent 62%
+    ),
+    
+    /* Black jacket - right lapel */
+    linear-gradient(225deg,
+      #1a1a1a 0%,
+      #0f0f0f 40%,
+      #050505 60%,
+      transparent 62%
+    ),
+    
+    /* Main black jacket body */
+    linear-gradient(180deg, 
+      #0d0d0d 0%,
+      #080808 50%,
+      #000000 100%
+    );
+    
+  background-size: 
+    26px 18px,      /* Tie knot */
+    50px 100%,      /* Tie body - fills full height */
+    50px 100%,      /* Tie texture - fills full height */
+    48% 25%,        /* Collar left - percentage based */
+    48% 25%,        /* Collar right - percentage based */
+    47% 100%,       /* Lapel left - fills full height */
+    47% 100%,       /* Lapel right - fills full height */
+    100% 100%;      /* Jacket body - fills everything */
+    
+  background-position: 
+    center 0px,     /* Tie knot */
+    center 14px,    /* Tie body */
+    center 14px,    /* Tie texture */
+    1% 0px,         /* Collar left */
+    99% 0px,        /* Collar right */
+    0% 0%,          /* Lapel left */
+    100% 0%,        /* Lapel right */
+    center 0%;      /* Jacket body */
+    
+  background-repeat: no-repeat;
+  border-radius: 0 0 12px 12px; /* Only round bottom corners */
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Lapel details and subtle shading */
+.dealer-suit::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background:
+    /* Left lapel subtle highlight */
+    linear-gradient(135deg,
+      transparent 0%,
+      transparent 5%,
+      rgba(60, 80, 120, 0.15) 10%,
+      rgba(40, 60, 100, 0.1) 20%,
+      transparent 25%
+    ),
+    
+    /* Right lapel subtle highlight */
+    linear-gradient(225deg,
+      transparent 0%,
+      transparent 5%,
+      rgba(60, 80, 120, 0.15) 10%,
+      rgba(40, 60, 100, 0.1) 20%,
+      transparent 25%
+    );
+    
+  background-size: 
+    47% 100%,
+    47% 100%;
+    
+  background-position: 
+    0% 0%,
+    100% 0%;
+    
+  background-repeat: no-repeat;
+  pointer-events: none;
+  border-radius: 0 0 12px 12px; /* Match parent radius */
+}
+
+.items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item {
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(45, 45, 45, 0.8) 100%);
+  border-radius: 12px;
+  padding: 1rem;
+  border-left: 4px solid;
+  border-right: 1px solid rgba(255, 215, 0, 0.2);
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 215, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.item:hover {
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2), inset 0 1px 0 rgba(255, 215, 0, 0.2);
+  transform: translateX(4px);
+  background: linear-gradient(135deg, rgba(45, 45, 45, 0.9) 0%, rgba(26, 26, 26, 0.9) 100%);
+}
+
+.item-view,
+.item-edit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.item-name {
+  flex: 1;
+  font-size: 1rem;
+  color: #FFD700;
+  word-break: break-word;
+  text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+}
+
+.item-edit-input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 2px solid #FFD700;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  background: rgba(26, 26, 26, 0.8);
+  color: #FFD700;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-button {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.action-button:hover {
+  transform: scale(1.1);
+}
+
+.action-button.edit {
+  color: #FFD700;
+}
+
+.action-button.edit:hover {
+  background: rgba(255, 215, 0, 0.2);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.action-button.delete {
+  color: #FF4444;
+}
+
+.action-button.delete:hover {
+  background: rgba(139, 0, 0, 0.2);
+  box-shadow: 0 0 10px rgba(196, 30, 58, 0.3);
+}
+
+.action-button.save {
+  color: #50C878;
+}
+
+.action-button.save:hover {
+  background: rgba(80, 200, 120, 0.2);
+  box-shadow: 0 0 10px rgba(80, 200, 120, 0.3);
+}
+
+.action-button.cancel {
+  color: #A0A0A0;
+}
+
+.action-button.cancel:hover {
+  background: rgba(160, 160, 160, 0.2);
+  box-shadow: 0 0 10px rgba(160, 160, 160, 0.3);
+}
+
+@media (max-width: 768px) {
+  .item-list-title {
+    font-size: 1.25rem;
+  }
+
+  .item-input {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .add-button {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .item {
+    padding: 0.8rem;
+  }
+
+  .item-name {
+    font-size: 0.9rem;
+  }
+}

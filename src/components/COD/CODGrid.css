@@ -1,0 +1,359 @@
+/* CODGrid.css */
+.cod-grid-container {
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 2px solid #333;
+  margin-bottom: 0;
+  overflow: hidden;
+  font-family: "Courier New", Courier, monospace;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ... existing code ... */
+
+.cod-grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid #444;
+}
+
+.cod-grid-title {
+  color: #fff;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0;
+  padding: 5px 15px;
+  background-color: #333;
+}
+
+.cod-grid-container.warzone .cod-grid-title {
+  background-color: #00bcd4;
+  color: #000;
+}
+
+.cod-grid-container.gulag .cod-grid-title {
+  background-color: #c62828;
+  color: #000;
+}
+
+.cod-grid-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.cod-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cod-search input {
+  background: #222;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 5px 10px 5px 30px;
+  font-family: inherit;
+  outline: none;
+}
+
+.cod-search .search-icon {
+  position: absolute;
+  left: 8px;
+  color: #888;
+}
+
+.cod-pagination {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cod-pagination button {
+  background: #333;
+  border: 1px solid #444;
+  color: #fff;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cod-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  color: #888;
+  font-size: 0.9rem;
+  min-width: 60px;
+  text-align: center;
+}
+
+.cod-grid-content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 20px;
+  min-height: 0;
+  overflow-y: auto;
+  flex: 1;
+  align-content: start; /* Fix vertical distribution */
+}
+
+/* Showdown Mode (1v1) */
+.cod-grid-container.showdown-mode .cod-grid-content {
+  display: flex; /* Use flex instead of grid for simpler centering */
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  gap: 40px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.cod-grid-item {
+  display: flex;
+  height: 60px; /* Slightly compact */
+  background: rgba(30, 30, 30, 0.8);
+  border: 1px solid #444;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.cod-grid-item.highlighted {
+  animation: target-flash 0.5s infinite alternate;
+  z-index: 10;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+  border-color: #ff0000;
+  background: rgba(80, 0, 0, 0.8);
+}
+
+/* Showdown Item Styling */
+/* Showdown Item Styling */
+.cod-grid-container.showdown-mode .cod-grid-item {
+  width: 28%; /* Use narrow width for 'portrait' card look */
+  min-width: 250px;
+  height: 50vh; /* Reduced to ensure full visibility without scrolling */
+  min-height: 350px;
+  max-height: 600px;
+  flex-direction: column;
+  background: rgba(20, 20, 20, 0.9);
+  border: 4px solid #555;
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.cod-grid-container.showdown-mode .cod-grid-item.highlighted {
+  border-color: #ff0000;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+}
+
+.cod-grid-container.showdown-mode .cod-avatar-box {
+  width: 100%;
+  flex: 1; /* Take all available space */
+  height: auto; 
+  border-right: none;
+  border-bottom: 2px solid #444;
+  overflow: hidden;
+}
+
+.cod-grid-container.showdown-mode .cod-name-box {
+  height: 70px; /* Slightly smaller footer */
+  width: 100%;
+  flex-shrink: 0;
+  flex-grow: 0; /* CRITICAL: Prevent growing from base style */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  background: #000;
+  border-top: 2px solid #555;
+}
+
+.cod-versus {
+  font-size: 5rem;
+  font-weight: 900;
+  color: #f44336;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 2px 2px 0 #000;
+  z-index: 20;
+  font-style: italic;
+  font-family: 'Impact', sans-serif;
+  animation: pulse-vs 1s infinite alternate;
+}
+
+@keyframes pulse-vs {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.1); opacity: 1; text-shadow: 0 0 40px rgba(255, 0, 0, 1); }
+}
+
+@keyframes target-flash {
+  from {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+    border-color: #800000;
+  }
+  to {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    border-color: #ff0000;
+  }
+}
+
+.cod-grid-item:hover {
+  background: rgba(50, 50, 50, 0.9);
+  border-color: #777;
+  transform: translateX(2px);
+}
+
+.cod-avatar-box {
+  width: 60px; /* Match height */
+  height: 100%;
+  background: #000;
+  position: relative;
+  flex-shrink: 0;
+  border-right: 1px solid #444;
+}
+
+.cod-avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Restore X Overlay on Avatar */
+.gulag-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #ff0000;
+  background: rgba(0, 0, 0, 0.6);
+  font-weight: bold;
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+/* Make gulag items look inactive but keep X red */
+.cod-grid-container.gulag .cod-grid-item {
+  border-color: #333;
+  opacity: 0.9;
+}
+
+/* Grayscale ONLY the avatar image, not the X */
+.cod-grid-container.gulag .cod-avatar-box img {
+    filter: grayscale(100%) contrast(1.2);
+}
+
+/* Broken Glass Effect specifically for NAMES in Gulag */
+.cod-grid-container.gulag .cod-name-box {
+  position: relative;
+  overflow: hidden; /* Keep glass inside */
+  background: #111; /* Ensure dark background for contrast */
+}
+
+/* Improved Shattered Glass Look */
+.cod-grid-container.gulag .cod-name-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: 
+    /* Primary Crack */
+    linear-gradient(115deg, transparent 45%, rgba(200, 200, 200, 0.2) 45.5%, rgba(255, 255, 255, 0.4) 46%, transparent 46.5%),
+    /* Secondary Shard */
+    linear-gradient(65deg, transparent 60%, rgba(255, 255, 255, 0.3) 60.5%, transparent 61%),
+    /* Tertiary Scratch */
+    linear-gradient(160deg, transparent 30%, rgba(255, 255, 255, 0.2) 30.5%, transparent 31%);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.9); /* Deep shadow edges */
+  opacity: 1; /* Fully visible cracks */
+  z-index: 2;
+  mix-blend-mode: overlay; /* Blends nicely with text */
+}
+
+.cod-name-box {
+  flex-grow: 1;
+  background: transparent; /* Text sits on item background now */
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  color: #e0e0e0;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cod-empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-style: italic;
+  height: 100%;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  /* 1. Stack Grid Items */
+  .cod-grid-content {
+    grid-template-columns: 1fr; /* Single column */
+    padding: 10px;
+    gap: 10px;
+  }
+
+  /* 2. Vertical Showdown (Stack Cards) */
+  .cod-grid-container.showdown-mode .cod-grid-content {
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+    overflow-y: auto; /* Allow scrolling if cards are tall */
+  }
+
+  /* Showdown Card Handling */
+  .cod-grid-container.showdown-mode .cod-grid-item {
+    width: 100%;
+    min-width: 0;
+    max-width: 350px; /* Prevent massive wide cards */
+    height: 40vh; /* Adjust height */
+    min-height: 250px;
+  }
+
+  /* Rotate VS text or just make it small */
+  .cod-versus {
+    font-size: 3rem;
+    margin: -10px 0; /* Tighten gap */
+    transform: rotate(90deg); /* Vertical VS? or just standard */
+    transform: none; /* Actually keep it standard */
+  }
+  
+  /* Compact normal items */
+  .cod-grid-item {
+     height: 50px;
+  }
+  
+  .cod-avatar-box {
+    width: 50px; 
+  }
+}

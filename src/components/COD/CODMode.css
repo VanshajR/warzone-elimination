@@ -1,0 +1,153 @@
+/* CODMode.css */
+.cod-mode {
+  padding: 10px;
+  background-color: #0a0a0a;
+  height: 100%;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cod-section {
+  margin-bottom: 20px;
+}
+
+.cod-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid #333;
+}
+
+.cod-btn-draw {
+  background: #f44336; /* Red */
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.2s ease;
+}
+
+.cod-btn-draw:hover:not(:disabled) {
+  background: #d32f2f;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.cod-btn-draw:disabled {
+  background: #555;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.cod-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.cod-stats span:first-child {
+  color: #00bcd4; /* Cyan for Alive */
+}
+
+.cod-stats span:last-child {
+  color: #c62828; /* Red for KIA */
+}
+
+/* Tabs */
+.cod-tabs {
+  display: flex;
+  margin-bottom: 0;
+}
+
+.cod-tab {
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  margin-right: 2px;
+  background: #333;
+  color: #888;
+  position: relative;
+  top: 2px; /* Connect to border below */
+  z-index: 1;
+}
+
+.cod-tab.warzone.active {
+  background: #00bcd4;
+  color: #000;
+  border: 2px solid #00bcd4;
+  border-bottom: 2px solid #00bcd4; /* Blend with container border? Or stand out */
+}
+
+.cod-tab.gulag.active {
+  background: #c62828;
+  color: #000;
+  border: 2px solid #c62828;
+}
+
+.cod-section-tabbed {
+  border-top: 2px solid #333; /* Default border */
+  flex: 1; /* Take up remaining vertical space */
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Critical for nested flex scrolling */
+  position: relative;
+  background: rgba(20, 20, 20, 0.5);
+}
+
+/* Dynamic border color based on active tab would require parent class change or passing props to Grid container */
+/* But grid container has its own border. We should remove top margin of grid if tabs are present */
+
+/* Entry Overlay */
+.cod-entry-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 10000; /* Above EVERYTHING including Sidebar/Header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1s ease-out;
+}
+
+.cod-entry-overlay.fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cod-entry-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Attempt to improve scaling quality */
+  image-rendering: -webkit-optimize-contrast; 
+  transform: translateZ(0); /* Hardware accelerate */
+}
+
+@media (max-width: 768px) {
+  /* On mobile, ensure video fits width but might have bars top/bottom */
+  .cod-entry-gif {
+     object-fit: contain; 
+  }
+}

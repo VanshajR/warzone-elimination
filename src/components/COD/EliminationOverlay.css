@@ -1,0 +1,124 @@
+/* EliminationOverlay.css */
+.elimination-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: 'Impact', sans-serif;
+}
+
+.warn-text {
+  font-size: 4rem;
+  color: #ff0000;
+  animation: pulse 0.5s infinite;
+  text-transform: uppercase;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.gif-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  background: #000;
+  overflow: hidden;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.elimination-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.victim-reveal {
+  text-align: center;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.eliminated-text {
+  font-size: 5rem;
+  color: #ff0000;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+  margin-bottom: 20px;
+}
+
+.victim-card {
+  border: 4px solid #ff0000;
+  padding: 20px;
+  background: #000;
+  display: inline-block;
+}
+
+.victim-name {
+  font-size: 3rem;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.overlay-controls {
+  margin-top: 30px;
+}
+
+.cod-btn-dismiss {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  font-family: 'Impact', sans-serif;
+  font-size: 1.5rem;
+  padding: 10px 30px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.cod-btn-dismiss:hover {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+  .warn-text {
+    font-size: 2.5rem;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .eliminated-text {
+    font-size: 2.5rem;
+  }
+
+  .victim-name {
+    font-size: 2rem;
+  }
+
+  .cod-btn-dismiss {
+    font-size: 1.2rem;
+    padding: 10px 20px;
+  }
+}

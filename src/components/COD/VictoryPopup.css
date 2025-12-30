@@ -1,0 +1,143 @@
+/* VictoryPopup.css */
+.victory-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%; /* Was 100vw, which causes horizontal scroll */
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 10000; /* Higher than everything */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Impact', sans-serif;
+  color: #fff;
+  overflow: hidden; /* Default to no scroll on desktop */
+}
+
+.victory-content {
+  text-align: center;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.victory-title {
+  font-size: 6rem;
+  color: #00ff00;
+  text-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
+  margin: 0;
+  letter-spacing: 5px;
+}
+
+.victory-subtitle {
+  font-size: 2.5rem;
+  color: #e0e0e0;
+  margin: 0 0 30px 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.winner-card {
+  background: linear-gradient(180deg, rgba(0,50,0,0.8) 0%, rgba(0,0,0,0.8) 100%);
+  border: 4px solid #00ff00;
+  padding: 30px;
+  border-radius: 10px; /* Slight rounded for 'card' feel or keep square? */
+  box-shadow: 0 0 50px rgba(0, 255, 0, 0.3);
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.winner-avatar {
+  width: 250px;
+  height: 250px;
+  background: #000;
+  border: 2px solid #333;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.winner-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.winner-name {
+  font-size: 4rem;
+  color: #fff;
+  margin: 0;
+  text-transform: uppercase;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .victory-popup {
+    align-items: center; /* Center vertically if possible */
+    padding: 10px;
+    overflow-y: auto; /* Allow scrolling on mobile if needed */
+    scrollbar-width: none; /* Firefox */
+  }
+  
+  /* Hide scrollbar for Chrome/Safari */
+  .victory-popup::-webkit-scrollbar {
+    display: none;
+  }
+
+  .victory-content {
+    padding: 10px;
+    width: 100%;
+    gap: 10px; /* Tighter gap */
+    max-height: 100vh;
+  }
+
+  .victory-title {
+    font-size: 3rem;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .victory-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .winner-card {
+    padding: 15px;
+    width: 85%;
+    margin-bottom: 10px;
+    flex-shrink: 1; /* Allow shrinking */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .winner-avatar {
+    width: 140px;
+    height: 140px;
+    margin-bottom: 10px;
+  }
+
+  .winner-name {
+    font-size: 2rem;
+    word-break: break-word; /* Prevent overflow */
+  }
+
+  .cod-btn-dismiss {
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    margin-bottom: 0;
+    width: auto;
+  }
+}
