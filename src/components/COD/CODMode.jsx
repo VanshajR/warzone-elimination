@@ -8,7 +8,7 @@ import { Skull } from 'lucide-react';
 // Local assets
 import entryGif from '../../assets/cod/gifs/entry_gif.gif'; // Fallback
 // MP4 now handled via Cloudinary URL
-import { getGifDuration } from '../../utils/gifUtils';
+import { getGifDuration, preloadGifs } from '../../utils/gifUtils';
 import './CODMode.css';
 
 import { 
@@ -32,13 +32,13 @@ const CODMode = () => {
   const [showEntryAnim, setShowEntryAnim] = useState(true); // Entry animation state
   const [entryFading, setEntryFading] = useState(false); // For fade-out effect
 
-  // Pre-fetch Assets
+  // Start background preload after entry animation finishes (user has entered the app)
   useEffect(() => {
-    // Fire and forget pre-fetch for GIFs
-    ELIMINATION_GIFS.forEach(url => {
-      getGifDuration(url).catch(err => console.error("Prefetch failed", err));
-    });
-  }, []);
+    if (showEntryAnim === false) {
+      // Fire-and-forget: preload all elimination GIFs in background
+      preloadGifs(ELIMINATION_GIFS).catch(err => console.error('GIF preload failed', err));
+    }
+  }, [showEntryAnim]);
 
   // Handle Entry Animation
   useEffect(() => {

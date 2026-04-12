@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import useStore from '../../store/useStore';
 import './EliminationOverlay.css';
-import { getGifDuration } from '../../utils/gifUtils';
+import { getGifDuration, pickRandomLoadedGif, getLoadedBlobUrl } from '../../utils/gifUtils';
 import { 
   TEMPLAR_WIN_URL, 
   GHOST_WIN_URL, 
@@ -56,23 +56,27 @@ const EliminationOverlay = ({ item, isFinalShowdown, isExtraction, onComplete })
                selectedMedia = ELIMINATION_GIFS[0]; 
             }
         } else {
-            // Random elimination GIF
-            if (ELIMINATION_GIFS.length > 0) {
-                // Filter out the last used GIF to prevent consecutive repeats
-                const availableGifs = ELIMINATION_GIFS.filter(gif => gif !== lastUsedGif);
-                // If for some reason all are filtered (e.g. only 1 exists), use original array
-                const pool = availableGifs.length > 0 ? availableGifs : ELIMINATION_GIFS;
-                
-                selectedMedia = pool[Math.floor(Math.random() * pool.length)];
-                
-                // Update tracker
-                lastUsedGif = selectedMedia;
-            } else {
-                selectedMedia = ELIMINATION_GIFS[0]; // Fallback
-            }
+          // Prefer a randomly-selected GIF that is already loaded in cache.
+          const loaded = pickRandomLoadedGif(ELIMINATION_GIFS);
+          if (loaded) {
+            // Use original URL for duration lookup, but present the preloaded blob URL to the img src
+            selectedMedia = loaded.url;
+            // We'll set activeMedia to the blob URL below
+            lastUsedGif = selectedMedia;
+          } else if (ELIMINATION_GIFS.length > 0) {
+            // If none loaded yet, fall back to random selection from the list
+            const availableGifs = ELIMINATION_GIFS.filter(gif => gif !== lastUsedGif);
+            const pool = availableGifs.length > 0 ? availableGifs : ELIMINATION_GIFS;
+            selectedMedia = pool[Math.floor(Math.random() * pool.length)];
+            lastUsedGif = selectedMedia;
+          } else {
+            selectedMedia = ELIMINATION_GIFS[0]; // Fallback
+          }
         }
         
-        setActiveMedia(selectedMedia);
+        // If we have a cached blob URL available, use it for the active media src.
+        const cachedBlob = getLoadedBlobUrl(selectedMedia);
+        setActiveMedia(cachedBlob || selectedMedia);
         setIsVideo(videoFound);
 
         const startTime = Date.now();
@@ -84,9 +88,8 @@ const EliminationOverlay = ({ item, isFinalShowdown, isExtraction, onComplete })
 
         // 3. IF GIF: Determine Duration & Schedule Result
         if (!videoFound) {
-            // We use the cached getGifDuration, but we don't block the start on it.
-            // We rely on the browser's HTTP cache for the image source.
-            getGifDuration(selectedMedia).then(({ duration }) => {
+              // We use the cached getGifDuration (passes through cache/promise). We do not block the 'anim' state on load.
+              getGifDuration(selectedMedia).then(({ duration }) => {
                  const finalDuration = duration > 0 ? duration : 3000;
                  const totalSequenceTime = 1000 + finalDuration;
                  
