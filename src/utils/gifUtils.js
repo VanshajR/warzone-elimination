@@ -11,7 +11,7 @@ const gifCache = new Map();
  * @param {string} url - The URL of the GIF.
  * @returns {Promise<Object>} - { duration: number, blobUrl: string }
  */
-export const getGifDuration = async (url) => {
+export const getGifDuration = async (url, opts = {}) => {
   // Return cached loaded result
   const existing = gifCache.get(url);
   if (existing) {
@@ -19,12 +19,31 @@ export const getGifDuration = async (url) => {
     if (existing.status === 'loading' && existing.promise) return existing.promise;
     if (existing.status === 'error') return { duration: 3000, blobUrl: url };
   }
+  const timeoutMs = typeof opts.timeout === 'number' ? opts.timeout : 8000;
+  const maxRetries = typeof opts.retries === 'number' ? opts.retries : 1;
 
   // Start fetch and store promise early to dedupe
   const p = (async () => {
-    try {
-      const response = await fetch(url);
-      const buffer = await response.arrayBuffer();
+    let attempt = 0;
+    while (attempt <= maxRetries) {
+      attempt += 1;
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { signal: controller.signal });
+        clearTimeout(id);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const contentType = response.headers.get('content-type') || '';
+        // If content-type doesn't look like an image/gif, skip parsing to avoid errors
+        if (!contentType.includes('gif') && !contentType.includes('image')) {
+          // fallback: return url as blobUrl (no blob created)
+          gifCache.set(url, { status: 'loaded', duration: 3000, blobUrl: url });
+          return { duration: 3000, blobUrl: url };
+        }
+
+        const buffer = await response.arrayBuffer();
       const view = new Uint8Array(buffer);
       
       let pIdx = 0;
@@ -90,11 +109,21 @@ export const getGifDuration = async (url) => {
 
       gifCache.set(url, { status: 'loaded', duration: result.duration, blobUrl });
       return result;
-    } catch (e) {
-      console.error('Error determining GIF duration', e);
-      gifCache.set(url, { status: 'error' });
-      return { duration: 3000, blobUrl: url };
+      } catch (e) {
+        // If aborted or transient, retry up to maxRetries
+        console.warn('getGifDuration attempt failed', attempt, url, e && e.message ? e.message : e);
+        if (attempt > maxRetries) {
+          gifCache.set(url, { status: 'error' });
+          return { duration: 3000, blobUrl: url };
+        }
+        // small backoff
+        await new Promise(r => setTimeout(r, 250 * attempt));
+        continue;
+      }
     }
+    // Should not reach here
+    gifCache.set(url, { status: 'error' });
+    return { duration: 3000, blobUrl: url };
   })();
 
   gifCache.set(url, { status: 'loading', promise: p });
@@ -107,7 +136,7 @@ export const getGifDuration = async (url) => {
  * @param {string[]} urls
  * @returns {Promise<void>}
  */
-export const preloadGifs = async (urls = [], onProgress) => {
+export const preloadGifs = async (urls = [], onProgress, concurrency = 4) => {
   const total = urls.length;
   if (total === 0) return;
 
@@ -122,23 +151,29 @@ export const preloadGifs = async (urls = [], onProgress) => {
     }
   };
 
-  const promises = urls.map((url) => {
+  let idx = 0;
+  const runNext = async () => {
+    if (idx >= urls.length) return;
+    const url = urls[idx++];
     const entry = gifCache.get(url);
     if (entry && entry.status === 'loaded') {
-      // already loaded
       report(url, 'cached');
-      return Promise.resolve();
+      return runNext();
     }
 
-    return getGifDuration(url)
-      .then(() => report(url, 'loaded'))
-      .catch((err) => {
-        console.warn('preloadGifs: failed to preload', url, err);
-        report(url, 'error');
-      });
-  });
+    try {
+      await getGifDuration(url, { timeout: 8000, retries: 1 });
+      report(url, 'loaded');
+    } catch (err) {
+      console.warn('preloadGifs: failed to preload', url, err);
+      report(url, 'error');
+    }
 
-  await Promise.allSettled(promises);
+    return runNext();
+  };
+
+  const workers = Array(Math.min(concurrency, urls.length)).fill(null).map(() => runNext());
+  await Promise.allSettled(workers);
   console.info(`[GIF Preload] complete: ${completed}/${total}`);
 };
 

@@ -140,6 +140,11 @@ const EliminationOverlay = ({ item, isFinalShowdown, isExtraction, onComplete })
                   src={activeMedia || ELIMINATION_GIFS[0]} 
                   alt="Elimination Animation" 
                   className="elimination-gif"
+                  onError={() => {
+                    // If image fails to load, move to result state to avoid stuck overlay
+                    setStep('result');
+                    if (isExtraction) setTimeout(onComplete, 1500);
+                  }}
                 />
              )}
            </div>

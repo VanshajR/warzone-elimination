@@ -7,6 +7,9 @@ import VictoryPopup from './VictoryPopup';
 import { Skull } from 'lucide-react';
 // Local assets
 import entryGif from '../../assets/cod/gifs/entry_gif.gif'; // Fallback
+import extractionGif from '../../assets/cod/gifs/extraction.gif';
+import templarGif from '../../assets/cod/gifs/templar_win.gif';
+import ghostGif from '../../assets/cod/gifs/ghost_win.gif';
 // MP4 now handled via Cloudinary URL
 import { getGifDuration, preloadGifs } from '../../utils/gifUtils';
 import './CODMode.css';
@@ -35,8 +38,19 @@ const CODMode = () => {
   // Start background preload after entry animation finishes (user has entered the app)
   useEffect(() => {
     if (showEntryAnim === false) {
-      // Fire-and-forget: preload all elimination GIFs in background
-      preloadGifs(ELIMINATION_GIFS).catch(err => console.error('GIF preload failed', err));
+      // Preload all GIFs used by the site (elimination + local gifs)
+      const allGifs = [
+        ...ELIMINATION_GIFS,
+        entryGif,
+        extractionGif,
+        templarGif,
+        ghostGif
+      ].filter(Boolean);
+
+      preloadGifs(allGifs, ({ url, status, completed, total }) => {
+        // brief progress log to dev console
+        console.info(`[COD GIF Preload] ${completed}/${total} ${status}: ${url}`);
+      }, 4).catch(err => console.error('GIF preload failed', err));
     }
   }, [showEntryAnim]);
 
